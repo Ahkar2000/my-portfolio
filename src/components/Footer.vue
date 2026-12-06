@@ -1,8 +1,9 @@
-<template >
-    <footer class="mt-8 border z-10 border-t-[#33353F] border-l-transparent border-r-transparent text-white">
-        <div class="container p-12 flex justify-between">
-            <div class="text-white text-3xl font-bold">AHKAR</div>
-            <p class="text-slate-600">All rights reserved.</p>
-        </div>
-    </footer>
+<script setup>
+import AppIcon from './AppIcon.vue'
+defineProps({ motionPaused: Boolean })
+defineEmits(['toggle-motion'])
+const year = new Date().getFullYear()
+</script>
+<template>
+  <footer class="site-footer container"><a class="wordmark" href="#home">ahkar<span class="wordmark-dot">.</span></a><p>© {{ year }} Ahkar Min Htut</p><button class="motion-toggle" :aria-pressed="motionPaused" @click="$emit('toggle-motion')"><AppIcon :name="motionPaused ? 'play' : 'pause'" :size="14"/>{{ motionPaused ? 'Resume animations' : 'Pause animations' }}</button><span class="footer-note">Built with care. Powered by curiosity.</span></footer>
 </template>

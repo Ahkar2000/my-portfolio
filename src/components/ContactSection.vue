@@ -1,78 +1,31 @@
-<template>
-    <section class="text-white mt-20" id="contact">
-        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16">Let's Connect</h2>
-        <div class="grid md:grid-cols-2 gap-4 relative px-4 xl:px-16 mt-8" data-aos="zoom-in-up">
-            <div>
-                <p class="text-[#adb7be]">
-                    I'm always excited to connect with fellow developers, share ideas, and explore new opportunities. Feel free to reach out!
-                </p>
-                <div class="col-lg-4 col-md-4 mb-lg-0 mt-5">
-                    <div class="flex mb-10 items-center">
-                        <div class="p-2"
-                            style="background: #111a3e; width: 50px;height: 46px; display: flex;justify-content: center; border-radius: 50%;
-                        overflow: hidden;border: 1px solid#111a3e;backdrop-filter: blur(9px);-webkit-backdrop-filter: blur(9px);">
-                            <img src="https://img.icons8.com/metro/50/ffffff/new-post.png" alt="new-post" class="w-6">
-                        </div>
-                        <div class="ml-5 text-white">
-                            <h4>Email</h4>
-                            <p>ahkarminhtut.work@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="flex mb-10 items-center">
-                        <div class="p-2"
-                            style="background: #111a3e; width: 50px;height: 46px; display: flex;justify-content: center; border-radius: 50%;
-                        overflow: hidden;border: 1px solid#111a3e;backdrop-filter: blur(9px);-webkit-backdrop-filter: blur(9px);">
-                            <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png" alt="phone" class="w-6">
-                        </div>
-                        <div class="ml-5 text-white">
-                            <h4>Phone</h4>
-                            <p>+959784503574</p>
-                        </div>
-                    </div>
-                    <div class="flex mb-10 items-center">
-                        <div class="p-2"
-                            style="background: #111a3e; width: 50px;height: 46px; display: flex;justify-content: center; border-radius: 50%;
-                        overflow: hidden;border: 1px solid#111a3e;backdrop-filter: blur(9px);-webkit-backdrop-filter: blur(9px);">
-                            <img src="https://img.icons8.com/ios-filled/50/ffffff/linkedin.png" alt="linkedin"
-                                class="w-6">
-                        </div>
-                        <div class="ml-5 text-white">
-                            <h4>LinkedIn</h4>
-                            <p>https://www.linkedin.com/in/ahkar-min-htut-aaba63178/</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div
-            style="background: #111a3e; width: 100%;height: 100%; border-radius: 20px;
-            overflow: hidden;border: 1px solid #111a3e;backdrop-filter: blur(9px);-webkit-backdrop-filter: blur(9px);">
-            <form class="flex flex-col p-2" data-aos="zoom-in-up" >
-                <div class="mb-6">
-                    <label for="email" class="text-white block mb-2 text-sm font-medium">email</label>
-                    <input type="email" id="email" class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                    placeholder="email@gmail.com" name="email">
-                </div>
-                <div class="mb-6">
-                    <label for="subject" class="text-white block mb-2 text-sm font-medium">Subject</label>
-                    <input type="subject" id="subject" class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                    placeholder="subject" name="subject">
-                </div>
-                <div class="mb-6">
-                    <label for="message" class="text-white block mb-2 text-sm font-medium">Message</label>
-                    <textarea id="Message" class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                    placeholder="Let's talk about ... " name="Message"></textarea>
-                </div>
-                <button class="z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-primary border-2 border-transparent">
-                    Send Message
-                </button>
-            </form>
-        </div>
-        <div class="bg-gradient-to-tr opacity-25 from-[#570cac] to-primary blur-2xl h-20 w-80 z-0 absolute -top-1/2 -left-4 transform -translate-x-2/3 
-        -translate-1/2
-        "></div>
-        </div>
-    </section>
-</template>
-<script>
-
+<script setup>
+import { onBeforeUnmount, ref } from 'vue'
+import { profile } from '../data/portfolio'
+import AppIcon from './AppIcon.vue'
+const copyStatus = ref(''), emailText = ref(null)
+let timeout
+async function copyEmail() {
+  clearTimeout(timeout)
+  try {
+    await navigator.clipboard.writeText(profile.email)
+    copyStatus.value = 'Email copied'
+  } catch {
+    const selection = window.getSelection()
+    const range = document.createRange()
+    range.selectNodeContents(emailText.value)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    copyStatus.value = 'Email selected—copy with your keyboard'
+  }
+  timeout = setTimeout(() => { copyStatus.value = '' }, 4500)
+}
+onBeforeUnmount(() => clearTimeout(timeout))
 </script>
+<template>
+  <section id="contact" class="contact-section container" data-reveal>
+    <div class="contact-top"><p class="eyebrow">HAVE SOMETHING IN MIND?</p><AppIcon name="spark" :size="36"/></div>
+    <h2>Let’s build<br/>something <span>that matters.</span></h2>
+    <div class="contact-bottom"><div><p>Have a backend challenge, a project idea, or a role in mind?<br class="desktop-break"/> I’d love to hear about it.</p><div class="email-row"><a ref="emailText" :href="'mailto:' + profile.email">{{ profile.email }}</a><button class="icon-button copy-email" aria-label="Copy email address" @click="copyEmail"><AppIcon :name="copyStatus === 'Email copied' ? 'check' : 'copy'" :size="18"/></button></div><span class="copy-status" role="status">{{ copyStatus }}</span></div><a class="button button-dark" :href="'mailto:' + profile.email">Start a conversation <AppIcon name="mail" :size="18"/></a></div>
+    <div class="contact-links"><a :href="profile.github" target="_blank" rel="noopener noreferrer"><AppIcon name="github" :size="17"/>GitHub</a><a :href="'tel:' + profile.phoneLink"><AppIcon name="phone" :size="17"/>{{ profile.phone }}</a><a :href="profile.resume" download="Ahkar-Min-Htut-CV.pdf"><AppIcon name="download" :size="17"/>Download CV</a></div>
+  </section>
+</template>

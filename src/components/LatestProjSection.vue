@@ -1,97 +1,35 @@
-<template>
-    <section class="text-white mt-20" id="projects">
-        <div class="px-4 xl:pl-16">
-            <div class="mb-4 md:flex md:justify-between xl:pr-16">
-                <h2 class="text-4xl font-bold text-white"> My Projects</h2>
-            </div>
-            <ul class="px-4 sm:py-16 xl:pr-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3"
-                data-aos="fade-right">
-                <div v-for="project in filteredProjects" :key="project.id">
-                    <div class="h-52 md:h-[24rem] rounded-t-xl relative group"
-                    :style="{ backgroundImage: 'url(' + project.image + ')', backgroundSize: 'cover' }">                    
-                    <div class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0
-                    hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500
-                    ">
-                        <a class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-                            :href="project.gitURL"> <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"
-                                data-slot="icon"
-                                class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  cursor-pointer group-hover/link:text-white">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5">
-                                </path>
-                            </svg></a><a
-                            class="h-14 w-14 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-                            :href="project.webURL"> <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"
-                                data-slot="icon"
-                                class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  cursor-pointer group-hover/link:text-white">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z">
-                                </path>
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
-                            </svg></a>
-                    </div>
-                </div>
-                <div class="text-white rounded-b-xl mt-3 bg-[#111a3e] shadow-lg border border-[#1f1641] py-6 px-4">
-                    <h3 class="text-lg font-semibold uppercase lg:text-xl"> {{ project.title }}</h3>
-                    <p class="text-[#ADB7BE]">{{ project.description }}</p>
-                    <div class="flex flex-wrap p-2.5">
-                        <div v-for="technology in project.technologies" :key="technology" class="text-center ml-1 mt-1 rounded-3xl bg-[#111827]"
-                        style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); border: 1px solid #111827;backdrop-filter: blur(9px);-webkit-backdrop-filter: blur(9px);"
-                        >
-                    <p class="px-1 py-2">{{ technology }}</p>
-                    </div>
-                    </div>
-                </div>
-                </div>
-            </ul>
-        </div>
-    </section>
-</template>
 <script setup>
-import { ref, computed } from 'vue';
-
-const Projects = ref([
-    {
-        id: 1,
-        category: 'web development',
-        image: 'src/assets/project1.PNG',
-        title: 'Admin Dashboard',
-        description: 'Just an Admin Dashboard UI project',
-        technologies: ['HTML','CSS', 'Bootstrap','jQuery','JavaScript'],
-        gitURL: 'https://github.com/Ahkar2000/admindashboard',
-        webURL: 'https://admindashboard-nu-rouge.vercel.app/dashboard.html'
-    },
-    {
-        id: 2,
-        category: 'web development',
-        image: 'src/assets/project2.PNG',
-        title: 'Profile Website',
-        description: 'Just a landing page UI project',
-        technologies: ['HTML','CSS','Bootstrap','JavaScript'],
-        gitURL: 'https://github.com/Ahkar2000/profilewebsite',
-        webURL: 'https://profilewebsite.vercel.app/'
-    },
-    {
-        id: 3,
-        category: 'web development',
-        image: 'src/assets/project3.PNG',
-        title: 'Burger Website',
-        description: 'Just a landing page UI project',
-        technologies: ['HTML','CSS','Bootstrap','JavaScript'],
-        gitURL: 'https://github.com/Ahkar2000/burger_website',
-        webURL: 'https://burger-website-seven.vercel.app/'
-    }
-]);
-
-const selectedCategory = ref('all');
-const filteredProjects = computed(() => {
-    if (selectedCategory.value === 'all') {
-        return Projects.value;
-    }
-    return Projects.value.filter(project => project.category.toLocaleLowerCase() === selectedCategory.value.toLocaleLowerCase());
-})
-
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { projects } from '../data/portfolio'
+import AppIcon from './AppIcon.vue'
+import ProjectVisual from './ProjectVisual.vue'
+const filter = ref('All work'), selected = ref(null), dialog = ref(null)
+const filteredProjects = computed(() => filter.value === 'All work' ? projects : projects.filter(project => project.category === filter.value))
+let previousOverflow = ''
+async function openProject(project) {
+  selected.value = project
+  await nextTick()
+  previousOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+  dialog.value.showModal()
+}
+function closeProject() { dialog.value?.close() }
+function onClose() { selected.value = null; document.body.style.overflow = previousOverflow }
+onBeforeUnmount(() => { if (selected.value) document.body.style.overflow = previousOverflow })
 </script>
+<template>
+  <section id="projects" class="section container work-section">
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="label-line"></span> SELECTED WORK</p><h2>Complex challenges.<br/><span>Considered solutions.</span></h2></div><p class="section-description">A selection of the systems I’ve helped build, optimize, and bring to production.</p></div>
+    <div class="project-toolbar" data-reveal><div class="project-filters" role="group" aria-label="Filter projects"><button v-for="category in ['All work', 'Enterprise', 'Freelance']" :key="category" :class="{ selected: filter === category }" :aria-pressed="filter === category" @click="filter = category">{{ category }}<span>{{ category === 'All work' ? projects.length : projects.filter(p => p.category === category).length }}</span></button></div><span class="mono project-note">IDEAS INTO SYSTEMS.</span></div>
+    <p class="sr-only" role="status">{{ filteredProjects.length }} projects shown</p>
+    <TransitionGroup name="project-list" tag="div" class="project-grid">
+      <article v-for="project in filteredProjects" :key="project.id" class="project-card">
+        <button class="project-image-button" :aria-label="'Explore ' + project.title" @click="openProject(project)"><ProjectVisual :type="project.visual"/><span class="visual-open"><AppIcon name="plus" :size="20"/></span></button>
+        <div class="project-content"><div class="project-meta"><span>{{ project.type }}</span><span>{{ project.category }}</span></div><h3><button @click="openProject(project)">{{ project.title }}</button></h3><p>{{ project.description }}</p><div class="tag-list"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div><div class="project-bottom"><span>{{ project.company }}</span><button class="text-button" @click="openProject(project)">View project <AppIcon name="plus" :size="16"/></button></div></div>
+      </article>
+    </TransitionGroup>
+    <dialog ref="dialog" class="project-dialog" aria-labelledby="project-dialog-title" @close="onClose" @click="event => { if (event.target === dialog) closeProject() }">
+      <div v-if="selected" class="dialog-inner"><button class="dialog-close icon-button" aria-label="Close project details" autofocus @click="closeProject"><AppIcon name="close"/></button><p class="eyebrow">{{ selected.company }} · {{ selected.type }}</p><h2 id="project-dialog-title">{{ selected.title }}</h2><p class="dialog-summary">{{ selected.summary }}</p><div class="dialog-metric"><strong>{{ selected.metric }}</strong><span>{{ selected.metricLabel }}</span></div><h3>My contribution</h3><ul class="contribution-list"><li v-for="point in selected.contributions" :key="point">{{ point }}</li></ul><h3>Technology stack</h3><div class="tag-list"><span v-for="tag in selected.stack" :key="tag">{{ tag }}</span></div><p class="dialog-footnote">Professional project overview based on my CV.</p></div>
+    </dialog>
+  </section>
+</template>

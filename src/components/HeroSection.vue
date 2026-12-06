@@ -1,84 +1,35 @@
+<script setup>
+import AppIcon from './AppIcon.vue'
+import { profile } from '../data/portfolio'
+const technologies = ['Java', 'Spring Boot', 'PostgreSQL', 'Redis', 'AWS', 'Kafka', 'Docker']
+</script>
 <template>
-    <section class="relative w-full max-w-full" data-aos="zoom-in-up">
-        <div class="absolute top-0 inset-x-0 h-64 flex items-start">
-            <div class="h-24 w-2/3 bg-gradient-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
-            <div class="h-20 w-3/5 bg-gradient-to-r from-[#670ccf] opqcity-40 blur-2xl"></div>
+  <section id="home" class="hero container">
+    <div class="hero-topline hero-enter"><span class="eyebrow">SOFTWARE ENGINEER · SYSTEMS THINKER</span><span class="location"><AppIcon name="pin" :size="14" /> {{ profile.location }}</span></div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="hero-intro hero-enter">Hi, I’m Ahkar Min Htut.</p>
+        <h1 class="hero-enter">Reliable systems.<br /><span>Real-world impact.</span></h1>
+        <p class="hero-description hero-enter">I build the backend that keeps businesses moving. Java, distributed systems, and thoughtful engineering—from the first API to production at scale.</p>
+        <div class="hero-actions hero-enter"><a class="button button-primary" href="#projects">Explore my work <AppIcon name="layers" :size="18" /></a><a class="button button-secondary" :href="profile.resume" download="Ahkar-Min-Htut-CV.pdf">Download CV <AppIcon name="download" :size="18" /></a></div>
+        <p class="current-role hero-enter"><span class="role-line"></span> Senior Backend Developer at <strong>Ninja Van</strong></p>
+      </div>
+      <div class="system-visual hero-enter" role="img" aria-label="Conceptual backend architecture showing requests passing through an API gateway, Spring Boot services, a database, cache, and event stream">
+        <div class="system-top"><span class="window-dots"><i></i><i></i><i></i></span><span>behind the interface</span><AppIcon name="code" :size="16" /></div>
+        <div class="system-body">
+          <div class="system-caption"><span>BUILT TO CONNECT.</span><span class="mono">{ }</span></div>
+          <div class="request-stream"><span v-for="i in 9" :key="i" :style="{ '--i': i }"></span></div>
+          <div class="gateway-node"><AppIcon name="shield" :size="17" /><span>API Gateway</span><span class="node-label">REST / JWT</span></div>
+          <div class="system-connector connector-one"><i></i></div>
+          <div class="service-nodes"><div v-for="(node, i) in ['Tracking', 'Billing', 'Support']" :key="node" class="service-node" :style="{ '--i': i }"><AppIcon :name="['pin', 'layers', 'spark'][i]" :size="20" /><span>{{ node }}</span><small>Spring Boot</small></div></div>
+          <div class="system-connector connector-two"><i></i></div>
+          <div class="data-nodes"><div><AppIcon name="database" :size="17" /><span>PostgreSQL</span></div><div><AppIcon name="layers" :size="17" /><span>Redis</span></div><div><AppIcon name="server" :size="17" /><span>Kafka</span></div></div>
+          <div class="system-footer"><span class="signal-bars"><i></i><i></i><i></i><i></i><i></i></span><span>Designed for the real world.</span></div>
         </div>
-        <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-screen-lg lg:max-w-screen-xl mx-auto relative">
-            <div class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
-                <div class="lg:py-6">
-                    <div class="text-center lg:text-left">
-                        <h1 class="typing-effect pt-4 text-white font-bold text-3xl md:text-5xl lg:text-5xl">
-                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-pink-500">
-                                Ahkar Min Htut
-                            </span>
-                            <span style="font-size: 0.8em;">😁</span>
-                        </h1>
-                    </div>
-                    <p class="text-gray-300 pt-8 text-center lg:text-left mx-auto max-w-xl">
-                        I am a passionate software engineer with about 3 years of experience. My main tech stack are Java, Spring Boot and Vue Js.
-                    </p>
-                    <div class="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0">
-                        <a href="tel:+959784503574" class="px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
-                            <span class="absolute inset-0 rounded-3xl group-hover:scale-105 origin-center transition-all ease-in-out bg-primary
-                            border-2 border-transparent"></span>
-                            <span class="relative flex items-center justify-center text-white">Hire Me</span>
-                        </a>
-                        <button class=" border border-primary px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
-                            <div class="hover:scale-105 transition-all ease-in-out flex justify-center items-center relative">
-                            <div class="svg-container">
-                                <svg class="download-icon" width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" >
-                                    <path class="download-arrow" d="M13 9L9 13M9 13L5 9M9 13V1" stroke="#f59e0b"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                    />
-                                    <path d="M1 17V18C1 18.7956 1.31607 19.5587 1.87868 20.1213C2.44129
-                                    20.6839 3.20435 21 4 21H14C14.7956 21 15.5587 20.6839 16.1213
-                                    20.1213C16.6839 19.5587 17 18.7956 17 18V17"
-                                    stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-                                </svg>
-                                <div class="download-loader text-white hidden"></div>
-                            </div>
-                            <a href="/resume.pdf" download="resume.pdf" class="pl-2 text-primary"> Download resume</a>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-                <div class="lg:h-full md:flex">
-                    <div class="flex w-full h-96 min-h-[24rem] lg:min-h-[none] lg:w-full lg:h-full items-center relative">
-                        <div class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-gradient-to-tr opacity-25 from-[#570cac] to-primary blur-2xl"></div>
-                        <div class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg border border-primary">
-                            <img src="@/assets/dev-pp.png" alt="Hero pic" width="500" height="auto" loading="lazy"
-                            class="w-full h-full rounded-full object-cover"
-                            >
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="system-note">A conceptual view of how I build.</div>
+      </div>
+    </div>
+    <div class="hero-bottom hero-enter"><span class="mono">BACKEND IS MY ELEMENT.</span><div class="tech-inline"><span v-for="tech in technologies" :key="tech">{{ tech }}</span></div><a class="scroll-cue" href="#projects" aria-label="Scroll to selected work"><span></span></a></div>
+    <div class="impact-strip" data-reveal><div><strong>1M<span>+</span></strong><p>Daily users supported<span>Telecom gateway services</span></p></div><div><strong>10k<span>+</span></strong><p>Orders processed daily<span>Logistics platform</span></p></div><div><strong>20–30<span>%</span></strong><p>Lower query latency<span>Ninja Van backend services</span></p></div></div>
+  </section>
 </template>
-
-<style scoped>
-@keyframes typing {
-    0% {
-        width: 0;
-    }
-    50% {
-        width: 100%;
-    }
-    60% {
-        width: 100%;
-    }
-    100% {
-        width: 0;
-    }
-}
-.typing-effect {
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0;
-    border-right: 3px solid #fff;
-    animation: typing 5s steps(40) infinite;
-}
-</style>

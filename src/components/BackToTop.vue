@@ -1,24 +1,9 @@
-<template>
-    <button v-if="isVisible" @click="scrollToTop" class="fixed bottom-4 right-4 bg-gradient-to-r from-primary to-pink-500 text-white
-    rounded-full w-12 h-12 flex items-center justify-center text-xl cursor-pointer transition-opacity duration-300 hover:bg-blue-600
-    ">
-        ↥
-    </button>
-</template>
 <script setup>
-import { ref,onMounted ,onUnmounted} from 'vue';
-const isVisible =ref(false);
-const handleScroll = ()=>{
-    isVisible.value = window.scrollY > 300;
-}
-const scrollToTop = ()=>{
-    window.scrollTo({top:0,behavior:'smooth'})
-}
-onMounted(()=>{
-    window.addEventListener('scroll',handleScroll)
-});
-
-onUnmounted(()=>{
-    window.removeEventListener('scroll',handleScroll);
-})
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import AppIcon from './AppIcon.vue'
+const visible = ref(false)
+const onScroll = () => { visible.value = window.scrollY > 700 }
+onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll() })
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
+<template><Transition name="back-top"><a v-if="visible" href="#home" class="back-to-top icon-button" aria-label="Back to top"><AppIcon name="up"/></a></Transition></template>

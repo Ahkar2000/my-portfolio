@@ -1,48 +1,50 @@
+<script setup>
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import NavBar from './components/NavBar.vue'
+import HeroSection from './components/HeroSection.vue'
+import AboutSection from './components/AboutSection.vue'
+import Skills from './components/Skills.vue'
+import Experiences from './components/Experiences.vue'
+import LatestProjSection from './components/LatestProjSection.vue'
+import ContactSection from './components/ContactSection.vue'
+import Footer from './components/Footer.vue'
+import BackToTop from './components/BackToTop.vue'
+const motionPaused = ref(false)
+let observer, frame
+const updateProgress = () => {
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => {
+    const height = document.documentElement.scrollHeight - window.innerHeight
+    document.documentElement.style.setProperty('--scroll-progress', height > 0 ? window.scrollY / height : 0)
+  })
+}
+onMounted(() => {
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target) }
+    })
+  }, { threshold: 0.08 })
+  document.querySelectorAll('[data-reveal]').forEach(element => { element.classList.add('reveal-ready'); observer.observe(element) })
+  window.addEventListener('scroll', updateProgress, { passive: true })
+  window.addEventListener('resize', updateProgress)
+  updateProgress()
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  cancelAnimationFrame(frame)
+  window.removeEventListener('scroll', updateProgress)
+  window.removeEventListener('resize', updateProgress)
+})
+</script>
 <template>
-  <div class="bg-[#111827] min-h-screen">
-     <Suspense>
-      <template #default>
-         <div>
-            <NavBar />
-            <HeroSection />
-            <AboutSection />
-            <Skills />
-            <Experiences />
-            <LatestProjSection />
-            <ContactSection />
-            <TestimonialsSection />
-            <Footer></Footer>
-            <BackToTop />
-      </div>
-    </template>
-    <template #fallback>
-      <div class="flex justify-center items-center min-h-screen">
-          <loadingSpinner />
-      </div>
-    </template>
-  </Suspense>
+  <div class="site-shell" :class="{ 'motion-paused': motionPaused }">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <NavBar />
+    <main id="main">
+      <HeroSection /><LatestProjSection /><Experiences /><Skills /><AboutSection /><ContactSection />
+    </main>
+    <Footer :motion-paused="motionPaused" @toggle-motion="motionPaused = !motionPaused" />
+    <BackToTop />
   </div>
 </template>
-
-<script setup>
- import { defineAsyncComponent } from 'vue';
-const NavBar = defineAsyncComponent(()=>import('@/components/NavBar.vue'));
-const HeroSection = defineAsyncComponent(()=>import('@/components/HeroSection.vue'));
-const AboutSection = defineAsyncComponent(()=>import('@/components/AboutSection.vue'));
-const TestimonialsSection = defineAsyncComponent(()=>import('@/components/TestimonialsSection.vue'));
-const LatestProjSection = defineAsyncComponent(()=>import('@/components/LatestProjSection.vue'));
-const Skills = defineAsyncComponent(()=>import('@/components/Skills.vue'));
-const ContactSection = defineAsyncComponent(()=>import('@/components/ContactSection.vue'));
-const Footer = defineAsyncComponent(()=>import('@/components/Footer.vue'));
-const BackToTop = defineAsyncComponent(()=>import('@/components/BackToTop.vue'));
-const Experiences = defineAsyncComponent(()=>import('@/components/Experiences.vue'));
-import loadingSpinner from './components/loadingSpinner.vue';
-</script>
-<style>
-
-*{
-  scrollbar-width: thin;
-  scrollbar-color: #111827 #f1f1f1;
-}
-</style>
-
